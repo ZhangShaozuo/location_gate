@@ -26,13 +26,27 @@
       <section class="card">
         <h2>定位调用输入</h2>
         <form id="experiment">
-          <label for="intent">意图</label>
-          <input type="text" id="intent" list="intent-options" required autocomplete="off" maxlength="120" aria-describedby="intent-help">
-          <datalist id="intent-options"></datalist>
-          <p id="intent-help" data-help hidden>填写智能体已识别的任务，例如「查询天气」。输入时可从已登记的意图中选择。</p>
-          <label for="slots">槽位 <span>JSON 对象</span></label>
-          <textarea id="slots" rows="5" required spellcheck="false" maxlength="4096" aria-describedby="slots-help"></textarea>
-          <p id="slots-help" data-help hidden>补充位置来源、搜索范围等条件。例如「附近」和「最近」可能得到不同标签。没有位置参数时输入 <code>{}</code>。</p>
+          <label for="input-mode">输入格式</label>
+          <select id="input-mode">
+            <option value="legacy">项目意图与槽位</option>
+            <option value="huawei">鸿蒙标准意图</option>
+          </select>
+          <div id="legacy-fields">
+            <label for="intent">意图</label>
+            <input type="text" id="intent" list="intent-options" required autocomplete="off" maxlength="120" aria-describedby="intent-help">
+            <datalist id="intent-options"></datalist>
+            <p id="intent-help" data-help hidden>填写智能体已识别的任务，例如「查询天气」。输入时可从已登记的意图中选择。</p>
+            <label for="slots">槽位 <span>JSON 对象</span></label>
+            <textarea id="slots" rows="5" required spellcheck="false" maxlength="4096" aria-describedby="slots-help"></textarea>
+            <p id="slots-help" data-help hidden>补充位置来源、搜索范围等条件。例如「附近」和「最近」可能得到不同标签。没有位置参数时输入 <code>{}</code>。</p>
+          </div>
+          <div id="huawei-fields" hidden>
+            <label for="huawei-example">鸿蒙样例</label>
+            <select id="huawei-example"></select>
+            <label for="huawei-call">标准意图调用 <span>JSON 对象</span></label>
+            <textarea id="huawei-call" rows="13" spellcheck="false" maxlength="8192" aria-describedby="huawei-help"></textarea>
+            <p id="huawei-help" class="quiet"><code>name</code> 和 <code>param</code> 是应用动作信息。独立的 <code>slots</code> 说明位置来源及搜索条件。位置来源无法确认时，待复核。</p>
+          </div>
           <details open>
             <summary aria-describedby="service-help">模拟定位服务</summary>
             <p id="service-help" data-help hidden>在浏览器里模拟手机定位服务提供的坐标和授权状态。实验台使用填写的坐标计算，全程只在当前页面运行。</p>

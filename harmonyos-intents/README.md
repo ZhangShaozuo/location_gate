@@ -4,6 +4,8 @@
 
 目录覆盖华为公开的标准意图。小艺内部的任务计划、各应用注册的自定义意图，以及指定设备上实际可用的能力清单属于其他范围。华为另在 SDK 中保存标准意图 JSON Schema，并支持开发者定义自定义意图。参见[《意图开发概述》](https://developer.huawei.com/consumer/cn/doc/harmonyOS-Guides/insight-intent-definition/)。
 
+本目录还提供[定位精度适配数据、训练和接入说明](LOCATION.md)。
+
 ## 文件格式
 
 每行一个意图。以下是 `ViewTravelCardCode` 的目录记录：

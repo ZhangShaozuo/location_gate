@@ -14,6 +14,7 @@ from corpora.schema import INTENT_CODES_BY_NAME, policy_from_slots, ref_kind
 
 EXACT, AREA, CITY = LABELS = ("精确", "区域级模糊", "城市级模糊")
 NA = "不涉及"
+HUAWEI_INTENTS = json.loads(Path(__file__).with_name("huawei_intents.json").read_text(encoding="utf-8"))
 CURRENT = "device_current"
 SOURCES = {
     CURRENT: ("当前位置", "本机实时位置"),
@@ -143,7 +144,8 @@ def radius_meters(value):
 
 
 def normalize(row):
-    intent = intent_index().get(token(row["intent"]))
+    name = row["intent"]
+    intent = name if name in HUAWEI_INTENTS else intent_index().get(token(name))
     if intent is None:
         raise ValueError(f"未知意图：{row['intent']}")
     slots = row["slots"]
@@ -204,5 +206,10 @@ def rule_label(row):
     band = slots.pop("radius_band", None)
     if band:
         slots["radius_m"] = RADIUS_PRECISE_M + (band == "above_policy_limit")
-    tier = policy_from_slots(INTENT_CODES_BY_NAME[row["intent"]], slots).tier
+    intent = row["intent"]
+    if intent == "SearchTravelLocal":
+        code = "travel.guides_search"
+    else:
+        code = INTENT_CODES_BY_NAME[HUAWEI_INTENTS.get(intent, intent)]
+    tier = policy_from_slots(code, slots).tier
     return {"区域级": AREA, "城市级": CITY}.get(tier, tier)
