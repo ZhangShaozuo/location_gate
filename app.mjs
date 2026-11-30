@@ -1,5 +1,6 @@
 import model from "./model-data.mjs";
 import { normalize, predict, applyPolicy } from "./logic.mjs";
+import { evaluateHuaweiCall, huaweiExamples } from "./huawei.mjs";
 import { advanceOffset, compareAndroid, densityProfiles, distanceMeters, methods, newOffset } from "./android.mjs";
 import { cases, cityFixtures, cityForLocation, locations } from "./fixtures.mjs";
 import { enableTooltips } from "./tooltips.mjs";
@@ -40,6 +41,8 @@ function option(select, value, text) {
 for (const title of [...new Set(Object.values(model.intents))].sort((a, b) => a.localeCompare(b, "zh-CN"))) {
   option(get("intent-options"), title, title);
 }
+for (const [index, example] of huaweiExamples.entries()) option(get("huawei-example"), index, example.title);
+get("huawei-call").value = pretty(huaweiExamples[0].call);
 for (const domain of new Set(cases.map(example => example.domain))) option(get("domain"), domain, domain);
 for (const [key, point] of Object.entries(locations)) option(get("point"), key, point.name);
 for (const [key, point] of Object.entries(cityFixtures)) option(get("city"), key, point.name);
@@ -104,14 +107,22 @@ function run() {
       throw new Error("请输入有效的纬度和经度。");
     }
     comparison = compareAndroid(latitude, longitude, offset, get("density").value);
-    let slots;
-    try { slots = JSON.parse(get("slots").value); }
-    catch { throw new Error("槽位 JSON 无法解析。请检查引号、逗号和括号。"); }
-    const normalized = normalize(get("intent").value, slots);
-    const prediction = predict(normalized);
+    let normalized, prediction;
+    if (get("input-mode").value === "huawei") {
+      let call;
+      try { call = JSON.parse(get("huawei-call").value); }
+      catch { throw new Error("标准意图调用 JSON 无法解析。"); }
+      ({ normalized, prediction } = evaluateHuaweiCall(call));
+    } else {
+      let slots;
+      try { slots = JSON.parse(get("slots").value); }
+      catch { throw new Error("槽位 JSON 无法解析。请检查引号、逗号和括号。"); }
+      normalized = normalize(get("intent").value, slots);
+      prediction = predict(normalized);
+    }
     const result = applyPolicy(prediction, latitude, longitude, get("access").value, get("city").value,
       get("legacy").checked, { method: get("method").value, comparison });
-    display(prediction.label, result.action, result.reason, result.payload, normalized, prediction.reference);
+    display(prediction.label ?? "未输出三分类标签", result.action, result.reason, result.payload, normalized, prediction.reference);
   } catch (error) {
     get("input-status").textContent = "请根据结果区的提示修改输入后重试。";
     display("未判定", "停止返回位置", error.message, { status: "invalid_input" });
@@ -147,6 +158,16 @@ function applyLocation(id) {
   get("density").value = point.density;
 }
 
+function setInputMode(mode) {
+  const isHuawei = mode === "huawei";
+  get("input-mode").value = mode;
+  get("legacy-fields").hidden = isHuawei;
+  get("huawei-fields").hidden = !isHuawei;
+  get("intent").required = !isHuawei;
+  get("slots").required = !isHuawei;
+  get("huawei-call").required = isHuawei;
+}
+
 function selectExample(id) {
   const example = examplesById.get(id);
   if (!example) return;
@@ -154,6 +175,7 @@ function selectExample(id) {
     get("domain").value = example.domain;
     renderExampleChoices();
   }
+  setInputMode("legacy");
   get("example").value = id;
   get("intent").value = example.intent;
   get("slots").value = pretty(example.slots);
@@ -165,6 +187,14 @@ function selectExample(id) {
   run();
 }
 
+get("input-mode").addEventListener("change", () => {
+  setInputMode(get("input-mode").value);
+  run();
+});
+get("huawei-example").addEventListener("change", () => {
+  get("huawei-call").value = pretty(huaweiExamples[Number(get("huawei-example").value)].call);
+  run();
+});
 get("domain").addEventListener("change", renderExampleChoices);
 get("load-example").addEventListener("click", () => selectExample(get("example").value));
 form.addEventListener("submit", event => { event.preventDefault(); run(); });

@@ -5,7 +5,6 @@ import { cityFixtures } from "./fixtures.mjs";
 const lookup = (object, key) => Object.hasOwn(object, key) ? object[key] : undefined;
 const token = text => text.normalize("NFKC").replace(/[\s_\-:：、，。！？!?]+/gu, "").toLowerCase();
 const ignore = new Set(model.ignored);
-const semanticOps = new Set(model.semanticOps);
 const sourceNames = new Set(model.positionSources);
 const regex = Object.fromEntries(Object.entries(model.patterns).map(([key, pattern]) => {
   const fullMatch = key !== "NEARBY" && key !== "DEVICE_NEARBY";
@@ -43,8 +42,8 @@ function radiusBand(value) {
   return rounded <= model.radiusThreshold ? "up_to_policy_limit" : "above_policy_limit";
 }
 
-export function normalize(intentText, slots) {
-  const intent = lookup(model.intents, token(intentText));
+export function normalize(intentText, slots, schema = model) {
+  const intent = lookup(schema.intents, token(intentText));
   if (!intent) throw new Error("意图名称未登记。请选一个标准意图或使用已登记的别名。");
   if (!slots || typeof slots !== "object" || Array.isArray(slots)) throw new Error("槽位须填写 JSON 对象，可用 {} 表示空槽位。");
   const parsed = Object.create(null);
@@ -53,13 +52,13 @@ export function normalize(intentText, slots) {
     parsed[key] = value;
   }
   for (const [name, value] of Object.entries(slots)) {
-    const field = lookup(model.slotKeys, token(name));
+    const field = lookup(schema.slotKeys, token(name));
     if (!field) throw new Error(`未知槽位 · ${name}`);
     if (field === "radius_m") {
       set("radius_band", radiusBand(value));
-    } else if (Object.hasOwn(model.slotValues, field)) {
+    } else if (Object.hasOwn(schema.slotValues, field)) {
       if (typeof value !== "string") throw new Error(`${name} 须使用文本取值。`);
-      const canonical = lookup(model.slotValues[field], token(value));
+      const canonical = lookup(schema.slotValues[field], token(value));
       if (canonical) set(field, canonical);
       else if (field === "op" && /^[a-z][a-z0-9_]*$/.test(value)) set(field, value);
       else throw new Error(`${name} 不支持这个取值 · ${value}`);
@@ -80,17 +79,17 @@ export function normalize(intentText, slots) {
   return { intent, slots: Object.fromEntries(retained.map(key => [key, parsed[key]])) };
 }
 
-export function predict(normalized) {
+export function predict(normalized, bundle = model) {
   const { intent, slots } = normalized;
   const keys = [`intent=${intent}`];
   for (const [key, value] of Object.entries(slots)) {
-    if (key === "fence_src" || (key === "op" && !semanticOps.has(value))) continue;
+    if (key === "fence_src" || (key === "op" && !bundle.semanticOps.includes(value))) continue;
     keys.push(`slot:${key}=${value}`);
   }
-  const indices = keys.map(key => lookup(model.features, key)).filter(Number.isInteger);
-  const scores = model.bias.map((bias, i) => indices.reduce((sum, feature) => sum + model.weights[i][feature], bias));
+  const indices = keys.map(key => lookup(bundle.features, key)).filter(Number.isInteger);
+  const scores = bundle.bias.map((bias, i) => indices.reduce((sum, feature) => sum + bundle.weights[i][feature], bias));
   const winner = scores.indexOf(Math.max(...scores));
-  return { label: model.classes[winner], reference: lookup(model.rules, JSON.stringify([intent, slots])) };
+  return { label: bundle.classes[winner], reference: lookup(bundle.rules, JSON.stringify([intent, slots])) };
 }
 
 const R = 6371008.8;
