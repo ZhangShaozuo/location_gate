@@ -20,3 +20,5 @@
 {"id":"metro-unknown","split":"review","label":"待复核","name":"ViewTravelCardCode","param":{"travelCardType":"Metro","adminCode":320500},"slots":{}}
 {"id":"nav-live","split":"demo","label":"精确","name":"StartNavigate","param":{"trafficType":"Walk","dstLocation":{"locationName":"深圳湾公园"},"wayPoints":[]},"slots":{"from_src":"device_current","to_src":"named_place","track":"route"}}
 {"id":"nav-unknown","split":"review","label":"待复核","name":"StartNavigate","param":{"trafficType":"Walk","srcLocation":{"locationName":"科技园"},"dstLocation":{"locationName":"深圳湾公园"},"wayPoints":[]},"slots":{}}
+{"id":"living-index-device","split":"demo","label":"城市级模糊","name":"ViewLivingIndex","param":{"entityId":"C245885"},"slots":{"src":"device_current","level":"city"}}
+{"id":"living-index-specified","split":"demo","label":"不涉及","name":"ViewLivingIndex","param":{"entityId":"C245885"},"slots":{"src":"named_place"}}

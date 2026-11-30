@@ -19,13 +19,13 @@ test("Python dataset and browser policies agree on all structured fixtures", () 
 
 test("all displayed examples use the fitted model and enforce coordinate policy", () => {
   const payloadTypes = ["city", "grid_center", "device_location", "location_not_applicable",
-    "needs_review", "city", "location_not_applicable", "needs_review", "device_location"];
+    "needs_review", "city", "location_not_applicable", "needs_review", "device_location", "city", "location_not_applicable"];
   for (const [index, example] of huaweiExamples.entries()) {
     const { prediction } = evaluateHuaweiCall(example.call);
     const { payload } = returnFor(prediction);
     assert.equal(payload.type ?? payload.status, payloadTypes[index], example.title);
   }
-  const navigation = evaluateHuaweiCall(huaweiExamples.at(-1).call).prediction;
+  const navigation = evaluate(records.find(row => row.id === "nav-live")).prediction;
   assert.equal(returnFor(navigation, "approximate").payload.status, "precise_location_permission_required");
 });
 

@@ -15,8 +15,8 @@
 - `name` 和 `param` 遵循华为标准，应用执行器继续接收其原有入参。原型检查已适配动作的顶层字段、类型、部分公开枚举。接入实际应用时仍需按目标版本 SDK 校验嵌套结构、条件必填和执行器返回值。
 - `slots` 是项目接口。主要字段有 `src`（位置来源）、`scope`（空间条件）、`level`（所需粒度）、`radius_m`（搜索半径）。导航另用 `from_src` 和 `track`，叫车另用 `pickup_src`。模型只读取标准意图名及归一化槽位。
 - `SearchTravelLocal` 的 `keywords`、`city`、`location` 和 `travelGuidesType` 均为可选参数。即使 `param.city` 或 `param.location` 已有值，适配器仍根据位置证据判定来源。示例中的城市值用于回放和构造同参对照；真实调用应先判断能否取本机位置，再补写需要解析的城市。
-- 已有语义按等价关系映射到 `StartNavigate`、`RideHailing`、`ViewTravelCardCode`、`SendLogistics`、`ReserveDinningTable`、`ViewLogistics`。原数据中标有 `track=no_route` 的导航样本保留项目意图名。查旅游指数和本地搜索旅游攻略保留为独立意图。网站保留原来的输入入口，选择「鸿蒙标准意图」可运行新版模型。
-- 支持的意图范围见 [精度适配映射](../precision/huawei_intents.json)。公开目录中的其他标准意图可在 [catalog.jsonl](catalog.jsonl) 查询。暂无等价项的原始场景沿用项目意图，等待业务映射验证。
+- 已有语义按等价关系映射到 `StartNavigate`、`RideHailing`、`ViewTravelCardCode`、`SendLogistics`、`ReserveDinningTable`、`ViewLivingIndex`、`ViewLogistics`。原数据中标有 `track=no_route` 的导航样本保留项目意图名。查旅游指数和本地搜索旅游攻略保留为独立意图。网站保留原来的输入入口，选择「鸿蒙标准意图」可运行新版模型。
+- 支持的意图范围见 [精度适配映射](../precision/huawei_intents.json) 和[映射核对表](MAPPING.md)。公开目录中的其他标准意图可在 [catalog.jsonl](catalog.jsonl) 查询。暂无等价项的原始场景沿用项目意图，等待业务映射验证。
 
 | 固定 `name=SearchTravelLocal` 和同一组 `param` 的对照 | `slots` | 标签与处理 |
 | --- | --- | --- |
@@ -38,28 +38,40 @@
 
 ## 数据与评估
 
-共 385 条三分类语义组，分为训练 290、验证 41、测试 54。另有 238 条不涉及和 4 条待复核，没有送入三分类训练。29 条已有记录映射为六个标准意图，另添加 12 条旅游搜索三分类、3 条旅游搜索对照和 4 条待复核。原记录未包含原生参数，保留空缺。人工构造的标准调用参数以 `param` 留在记录中供复核。完整数量和样本见 [dataset_summary.json](data/dataset_summary.json) 和 [location_cases.jsonl](location_cases.jsonl)。
+共 385 条三分类语义组，分为训练 290、验证 41、测试 54。另有 238 条不涉及和 4 条待复核，没有送入三分类训练。35 条已有记录映射为七个标准意图，另添加 12 条旅游搜索三分类、3 条旅游搜索对照和 4 条待复核。原记录未包含原生参数，保留空缺。人工构造的标准调用参数以 `param` 留在记录中供复核。完整数量和样本见 [dataset_summary.json](data/dataset_summary.json) 和 [location_cases.jsonl](location_cases.jsonl)。
 
-仅用训练集拟合的逻辑回归在语义组独立划分上，验证集 38/41，测试集 53/54。验证集的模糊样本中 2/25 被误判为精确，测试集为 0/33。留出的 6 条旅游攻略样本全部判对。完整结果见 [evaluation.json](data/evaluation.json)。这些数据主要来自规则整理和合成，生产环境效果待验证。网站使用 385 条重拟合后的浏览器权重。在网站上，规则核对过的组合才能触发位置输出，权限限制仍然生效。
+仅用训练集拟合的逻辑回归在语义组独立划分上，验证集 38/41，测试集 53/54。验证集的模糊样本中 2/25 被误判为精确，测试集为 0/33。留出的 6 条旅游攻略样本全部判对。完整结果见 [evaluation.json](data/evaluation.json)。这些数据主要来自规则整理和合成，生产环境效果待验证。本分支的实验台使用 385 条重拟合后的浏览器权重。在网站上，规则核对过的组合才能触发位置输出，权限限制仍然生效。
 
 ## 复现
 
-从仓库根目录执行。训练命令的 `--run` 使用一个新目录。
+直接用 Git 中已生成的 JSONL 数据训练，依赖安装后可在 CPU 上运行。先独立评估，再按需要用全部三分类数据拟合部署模型。
 
 ```bash
+git clone --single-branch --branch harmonyos-intent-slots https://github.com/ZhangShaozuo/location_gate.git location-gate-harmonyos
+cd location-gate-harmonyos
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r precision/requirements.txt
-python harmonyos-intents/build_location.py prepare
-python harmonyos-intents/build_location.py train --run runs/harmonyos-eval
-python harmonyos-intents/build_location.py test --run runs/harmonyos-eval
-python harmonyos-intents/build_location.py train --all --run runs/harmonyos-full
-python harmonyos-intents/build_location.py export-web --run runs/harmonyos-full
-node --test location-precision-lab/test/*.test.mjs
-python -m http.server 27872 --directory location-precision-lab/dist
+
+RUN_ROOT="runs/harmonyos-$(date +%Y%m%d-%H%M%S)"
+python harmonyos-intents/build_location.py train --run "$RUN_ROOT/eval"
+python harmonyos-intents/build_location.py test --run "$RUN_ROOT/eval"
+python harmonyos-intents/build_location.py train --all --run "$RUN_ROOT/full"
 ```
 
-单条测试可运行：
+修改映射后可运行 `python harmonyos-intents/build_location.py prepare` 重建适配数据。它读取仓库现成的归一化数据，无需下载原语料。评估报告与错误明细在 `$RUN_ROOT/eval` 中。
+
+单条测试可以使用全量模型：
 
 ```bash
-python harmonyos-intents/build_location.py predict --run runs/harmonyos-full \
-  --input '{"name":"ViewTravelCardCode","param":{"travelCardType":"Metro","adminCode":320500},"slots":{"src":"device_current"}}'
+python harmonyos-intents/build_location.py predict --run "$RUN_ROOT/full" \
+  --input '{"name":"ViewLivingIndex","param":{"entityId":"C245885"},"slots":{"src":"device_current","level":"city"}}'
+```
+
+运行本地实验台：
+
+```bash
+python harmonyos-intents/build_location.py export-web --run "$RUN_ROOT/full"
+node --test location-precision-lab/test/*.test.mjs
+python -m http.server 27872 --directory location-precision-lab/dist
 ```

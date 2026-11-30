@@ -25,7 +25,7 @@
 {"intent": "查询或预订机票", "label": "城市级模糊", "scenario": "[\"查询或预订机票\", {\"to_src\": \"named_place\"}]", "slots": {"to_src": "named_place"}, "variant": "canonical"}
 {"intent": "创建提醒", "label": "城市级模糊", "scenario": "[\"创建提醒\", {\"op\": \"share_current_location\", \"src\": \"device_current\"}]", "slots": {"op": "share_current_location", "src": "device_current"}, "variant": "canonical"}
 {"intent": "查询影院或影片", "label": "城市级模糊", "scenario": "[\"查询影院或影片\", {\"level\": \"city\", \"src\": \"device_current\"}]", "slots": {"level": "city", "src": "device_current"}, "variant": "canonical"}
-{"intent": "查询环境或生活指数", "label": "城市级模糊", "scenario": "[\"查询环境或生活指数\", {\"level\": \"city\", \"src\": \"device_current\"}]", "slots": {"level": "city", "src": "device_current"}, "variant": "canonical"}
+{"intent": "ViewLivingIndex", "label": "城市级模糊", "scenario": "[\"ViewLivingIndex\", {\"level\": \"city\", \"src\": \"device_current\"}]", "slots": {"level": "city", "src": "device_current"}, "variant": "canonical"}
 {"intent": "查询或办理交通票务", "label": "城市级模糊", "scenario": "[\"查询或办理交通票务\", {\"from_src\": \"device_current\"}]", "slots": {"from_src": "device_current"}, "variant": "canonical"}
 {"intent": "查找外卖", "label": "城市级模糊", "scenario": "[\"查找外卖\", {\"level\": \"city\", \"src\": \"device_current\"}]", "slots": {"level": "city", "src": "device_current"}, "variant": "canonical"}
 {"intent": "查询或预订火车票", "label": "城市级模糊", "scenario": "[\"查询或预订火车票\", {\"from_src\": \"named_place\", \"to_src\": \"device_current\"}]", "slots": {"from_src": "named_place", "to_src": "device_current"}, "variant": "canonical"}

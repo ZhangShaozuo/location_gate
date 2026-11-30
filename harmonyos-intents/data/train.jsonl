@@ -107,7 +107,7 @@
 {"intent": "查找或推荐地点", "label": "城市级模糊", "scenario": "[\"查找或推荐地点\", {\"level\": \"city\", \"scope\": \"nearby\", \"src\": \"device_current\"}]", "slots": {"level": "city", "scope": "nearby", "src": "device_current"}, "variant": "canonical"}
 {"intent": "查询城际客车", "label": "城市级模糊", "scenario": "[\"查询城际客车\", {\"from_src\": \"named_place\", \"to_src\": \"device_current\"}]", "slots": {"from_src": "named_place", "to_src": "device_current"}, "variant": "canonical"}
 {"intent": "发布社交内容", "label": "城市级模糊", "scenario": "[\"发布社交内容\", {\"op\": \"share_current_location\", \"src\": \"device_current\"}]", "slots": {"op": "share_current_location", "src": "device_current"}, "variant": "canonical"}
-{"intent": "查询环境或生活指数", "label": "城市级模糊", "scenario": "[\"查询环境或生活指数\", {}]", "slots": {}, "variant": "canonical"}
+{"intent": "ViewLivingIndex", "label": "城市级模糊", "scenario": "[\"ViewLivingIndex\", {}]", "slots": {}, "variant": "canonical"}
 {"intent": "查询城际客车", "label": "城市级模糊", "scenario": "[\"查询城际客车\", {\"to_src\": \"device_current\"}]", "slots": {"to_src": "device_current"}, "variant": "canonical"}
 {"intent": "查询城际客车", "label": "城市级模糊", "scenario": "[\"查询城际客车\", {\"from_src\": \"device_current\", \"to_src\": \"named_place\"}]", "slots": {"from_src": "device_current", "to_src": "named_place"}, "variant": "canonical"}
 {"intent": "查询城际客车", "label": "城市级模糊", "scenario": "[\"查询城际客车\", {\"from_src\": \"device_current\", \"to_src\": \"saved_place\"}]", "slots": {"from_src": "device_current", "to_src": "saved_place"}, "variant": "canonical"}
@@ -162,7 +162,7 @@
 {"intent": "查找或推荐餐馆", "label": "城市级模糊", "scenario": "[\"查找或推荐餐馆\", {\"level\": \"city\", \"src\": \"device_current\"}]", "slots": {"level": "city", "src": "device_current"}, "variant": "canonical"}
 {"intent": "查询当前位置", "label": "城市级模糊", "scenario": "[\"查询当前位置\", {\"level\": \"coarse_unspecified\"}]", "slots": {"level": "coarse_unspecified"}, "variant": "canonical"}
 {"intent": "查询机场航班流量", "label": "城市级模糊", "scenario": "[\"查询机场航班流量\", {\"level\": \"city\", \"src\": \"device_current\"}]", "slots": {"level": "city", "src": "device_current"}, "variant": "canonical"}
-{"intent": "查询环境或生活指数", "label": "城市级模糊", "scenario": "[\"查询环境或生活指数\", {\"src\": \"device_current\"}]", "slots": {"src": "device_current"}, "variant": "canonical"}
+{"intent": "ViewLivingIndex", "label": "城市级模糊", "scenario": "[\"ViewLivingIndex\", {\"src\": \"device_current\"}]", "slots": {"src": "device_current"}, "variant": "canonical"}
 {"intent": "查询城际客车", "label": "城市级模糊", "scenario": "[\"查询城际客车\", {\"from_src\": \"previous_entity\", \"to_src\": \"device_current\"}]", "slots": {"from_src": "previous_entity", "to_src": "device_current"}, "variant": "canonical"}
 {"intent": "查询或预订火车票", "label": "城市级模糊", "scenario": "[\"查询或预订火车票\", {\"from_src\": \"device_current\", \"to_src\": \"saved_place\"}]", "slots": {"from_src": "device_current", "to_src": "saved_place"}, "variant": "canonical"}
 {"intent": "查找或推荐地点", "label": "精确", "scenario": "[\"查找或推荐地点\", {\"radius_band\": \"above_policy_limit\", \"scope\": \"nearest\", \"src\": \"device_current\"}]", "slots": {"radius_band": "above_policy_limit", "scope": "nearest", "src": "device_current"}, "variant": "canonical"}

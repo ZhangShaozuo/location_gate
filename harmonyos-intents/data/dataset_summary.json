@@ -43,6 +43,7 @@
     "RideHailing": 6,
     "SendLogistics": 4,
     "StartNavigate": 12,
+    "ViewLivingIndex": 6,
     "ViewLogistics": 1,
     "ViewTravelCardCode": 2
   },

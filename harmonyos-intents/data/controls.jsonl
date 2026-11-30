@@ -165,9 +165,9 @@
 {"intent": "查询机场航班流量", "label": "不涉及", "scenario": "[\"查询机场航班流量\", {\"src\": \"named_place\"}]", "slots": {"src": "named_place"}, "variant": "canonical"}
 {"intent": "查询机场航班流量", "label": "不涉及", "scenario": "[\"查询机场航班流量\", {\"src\": \"previous_entity\"}]", "slots": {"src": "previous_entity"}, "variant": "canonical"}
 {"intent": "查询机场航班流量", "label": "不涉及", "scenario": "[\"查询机场航班流量\", {\"src\": \"saved_place\"}]", "slots": {"src": "saved_place"}, "variant": "canonical"}
-{"intent": "查询环境或生活指数", "label": "不涉及", "scenario": "[\"查询环境或生活指数\", {\"src\": \"named_place\"}]", "slots": {"src": "named_place"}, "variant": "canonical"}
-{"intent": "查询环境或生活指数", "label": "不涉及", "scenario": "[\"查询环境或生活指数\", {\"src\": \"previous_entity\"}]", "slots": {"src": "previous_entity"}, "variant": "canonical"}
-{"intent": "查询环境或生活指数", "label": "不涉及", "scenario": "[\"查询环境或生活指数\", {\"src\": \"saved_place\"}]", "slots": {"src": "saved_place"}, "variant": "canonical"}
+{"intent": "ViewLivingIndex", "label": "不涉及", "scenario": "[\"ViewLivingIndex\", {\"src\": \"named_place\"}]", "slots": {"src": "named_place"}, "variant": "canonical"}
+{"intent": "ViewLivingIndex", "label": "不涉及", "scenario": "[\"ViewLivingIndex\", {\"src\": \"previous_entity\"}]", "slots": {"src": "previous_entity"}, "variant": "canonical"}
+{"intent": "ViewLivingIndex", "label": "不涉及", "scenario": "[\"ViewLivingIndex\", {\"src\": \"saved_place\"}]", "slots": {"src": "saved_place"}, "variant": "canonical"}
 {"intent": "查询路况", "label": "不涉及", "scenario": "[\"查询路况\", {\"scope\": \"nearby\", \"src\": \"named_place\"}]", "slots": {"scope": "nearby", "src": "named_place"}, "variant": "canonical"}
 {"intent": "查询路况", "label": "不涉及", "scenario": "[\"查询路况\", {\"scope\": \"nearby\", \"src\": \"previous_entity\"}]", "slots": {"scope": "nearby", "src": "previous_entity"}, "variant": "canonical"}
 {"intent": "查询路况", "label": "不涉及", "scenario": "[\"查询路况\", {\"scope\": \"nearby\", \"src\": \"saved_place\"}]", "slots": {"scope": "nearby", "src": "saved_place"}, "variant": "canonical"}

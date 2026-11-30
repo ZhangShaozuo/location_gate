@@ -24,12 +24,14 @@ WEB = ROOT / "location-precision-lab" / "dist" / "huawei-model.mjs"
 DEMO_IDS = (
     "travel-city", "travel-area", "travel-nearest", "travel-fixed-city",
     "travel-unknown", "metro-device", "metro-specified", "metro-unknown", "nav-live",
+    "living-index-device", "living-index-specified",
 )
 DEMO_TITLES = (
     "旅游攻略 · 使用本机所在城市", "旅游攻略 · 查找本机周边",
     "旅游攻略 · 下游按最近距离排序", "旅游攻略 · 使用用户指定城市",
     "旅游攻略 · 位置来源未知", "乘车码 · 使用本机所在城市",
     "乘车码 · 使用用户指定城市", "乘车码 · 编码来源未知", "导航 · 本机实时引导",
+    "生活指数 · 使用本机所在城市", "生活指数 · 使用用户指定城市",
 )
 
 

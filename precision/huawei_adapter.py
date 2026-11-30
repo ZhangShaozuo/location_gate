@@ -15,6 +15,7 @@ SOURCE_SLOTS = {
     "SendLogistics": "src",
     "ReserveDinningTable": "src",
     "SearchTravelLocal": "src",
+    "ViewLivingIndex": "src",
 }
 NAMES_BY_INTENT = {intent: name for name, intent in HUAWEI_INTENTS.items()}
 
