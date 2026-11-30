@@ -1,0 +1,4 @@
+{"intent": "SearchTravelLocal", "label": "待复核", "param": {"city": "深圳市", "keywords": "周末游", "travelGuidesType": "CitySelection"}, "scenario": "[\"SearchTravelLocal\", {}]", "slots": {}, "variant": "canonical"}
+{"intent": "SearchTravelLocal", "label": "待复核", "param": {"keywords": "足迹攻略"}, "scenario": "[\"SearchTravelLocal\", {\"level\": \"city\", \"scope\": \"nearest\", \"src\": \"device_current\"}]", "slots": {"level": "city", "scope": "nearest", "src": "device_current"}, "variant": "canonical"}
+{"intent": "ViewTravelCardCode", "label": "待复核", "param": {"adminCode": 320500, "travelCardType": "Metro"}, "scenario": "[\"ViewTravelCardCode\", {}]", "slots": {}, "variant": "canonical"}
+{"intent": "StartNavigate", "label": "待复核", "param": {"dstLocation": {"locationName": "深圳湾公园"}, "srcLocation": {"locationName": "科技园"}, "trafficType": "Walk", "wayPoints": []}, "scenario": "[\"StartNavigate\", {}]", "slots": {}, "variant": "canonical"}

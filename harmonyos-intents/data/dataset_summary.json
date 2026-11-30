@@ -1,0 +1,55 @@
+{
+  "model_input": [
+    "intent",
+    "slots"
+  ],
+  "labels": [
+    "精确",
+    "区域级模糊",
+    "城市级模糊"
+  ],
+  "semantic_groups_by_split": {
+    "train": 290,
+    "dev": 41,
+    "test": 54,
+    "controls": 238,
+    "review": 4
+  },
+  "labels_by_split": {
+    "train": {
+      "精确": 148,
+      "区域级模糊": 69,
+      "城市级模糊": 73
+    },
+    "dev": {
+      "精确": 16,
+      "区域级模糊": 10,
+      "城市级模糊": 15
+    },
+    "test": {
+      "精确": 21,
+      "区域级模糊": 13,
+      "城市级模糊": 20
+    },
+    "controls": {
+      "不涉及": 238
+    },
+    "review": {
+      "待复核": 4
+    }
+  },
+  "renamed_groups": {
+    "ReserveDinningTable": 4,
+    "RideHailing": 6,
+    "SendLogistics": 4,
+    "StartNavigate": 12,
+    "ViewLivingIndex": 6,
+    "ViewLogistics": 1,
+    "ViewTravelCardCode": 2
+  },
+  "added_groups": {
+    "SearchTravelLocal": 17,
+    "StartNavigate": 1,
+    "ViewTravelCardCode": 1
+  }
+}

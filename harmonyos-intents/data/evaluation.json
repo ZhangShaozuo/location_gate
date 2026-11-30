@@ -1,0 +1,93 @@
+{
+  "labels": [
+    "精确",
+    "区域级模糊",
+    "城市级模糊"
+  ],
+  "evaluation": {
+    "dev": {
+      "rows": 41,
+      "semantic_groups": 41,
+      "row_accuracy": 0.926829268292683,
+      "variant_changed_vs_canonical": 0,
+      "groups_all_variants_correct": 38,
+      "macro_f1_by_group": 0.9219072444878896,
+      "group_confusion": [
+        [
+          15,
+          0,
+          1
+        ],
+        [
+          2,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "coarse_overprecision_rows": {
+        "errors": 2,
+        "total": 25
+      },
+      "coarse_overprecision_groups": {
+        "errors": 2,
+        "total": 25
+      },
+      "by_variant": {
+        "标准输入": {
+          "rows": 41,
+          "correct": 38
+        }
+      }
+    },
+    "test": {
+      "rows": 54,
+      "semantic_groups": 54,
+      "row_accuracy": 0.9814814814814815,
+      "variant_changed_vs_canonical": 0,
+      "groups_all_variants_correct": 53,
+      "macro_f1_by_group": 0.983739837398374,
+      "group_confusion": [
+        [
+          20,
+          0,
+          1
+        ],
+        [
+          0,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "coarse_overprecision_rows": {
+        "errors": 0,
+        "total": 33
+      },
+      "coarse_overprecision_groups": {
+        "errors": 0,
+        "total": 33
+      },
+      "by_variant": {
+        "标准输入": {
+          "rows": 54,
+          "correct": 53
+        }
+      }
+    }
+  },
+  "controls": {
+    "rows": 238,
+    "semantic_groups": 238,
+    "rule_not_applicable": 238,
+    "model_alone_predicted_exact": 82
+  }
+}

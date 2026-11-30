@@ -94,7 +94,7 @@
 {"name":"ViewOverdraft","domain":"FinanceDomain","since":"1.0.1","param":{}}
 {"name":"ApplyInsuranceClaim","domain":"FinanceDomain","since":"1.0.1","param":{"entityId":{"type":"string","required":false},"insuranceType":{"type":"string","required":false}}}
 {"name":"BuyVehicleInsurance","domain":"FinanceDomain","since":"1.0.1","param":{"entityId":{"type":"string","required":false}}}
-{"name":"SearchTravelLocal","domain":"TravelDomain","since":"1.0.1","param":{"keywords":{"type":"string","required":false},"location":{"type":"object","required":false,"exampleFields":["locationSystem","locationName","latitude","longitude","address"]},"city":{"type":"string","required":false},"travelGuidesType":{"type":"string","required":false}}}
+{"name":"SearchTravelLocal","domain":"TravelDomain","since":"1.0.1","param":{"keywords":{"type":"string","required":false},"location":{"type":"object","required":false,"exampleFields":["locationSystem","locationName","latitude","longitude","address"]},"city":{"type":"string","required":false},"travelGuidesType":{"type":"string","required":false,"values":["Scenic","CitySelection"]}}}
 {"name":"ViewTravelGuides","domain":"TravelDomain","since":"1.0.1","param":{"entityId":{"type":"string","required":false}}}
 {"name":"ViewSceneryOrder","domain":"TravelDomain","since":"1.0.1","param":{"entityId":{"type":"string","required":true}}}
 {"name":"ViewHotelAppointmentInfo","domain":"LodgingDomain","since":"1.0.1","param":{"entityId":{"type":"string","required":true}}}

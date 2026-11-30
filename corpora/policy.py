@@ -76,7 +76,7 @@ TICKET_INTENTS = {"transit.flight_ticket", "transit.rail_ticket", "transit.ticke
 SEARCH_INTENTS = {
     "place.search", "restaurant.search", "hotel.search", "delivery.search", "event.search",
     "local_service.search", "jobs.search", "transit.bus_query", "transit.query", "traffic.query",
-    "hotel.reserve", "cinema.query",
+    "hotel.reserve", "cinema.query", "travel.guides_search",
 }
 GEO_CONTENT_INTENTS = {
     "calendar.set", "calendar.update", "calendar.remove",
@@ -124,6 +124,7 @@ RULES = {
     "package.receive": Rule("精确", ("address_source",)),
     "local_service.search": Rule("城市级", WHERE),
     "travel.index": Rule("城市级", WHERE),
+    "travel.guides_search": Rule("城市级", WHERE),
     "jobs.search": Rule("城市级", WHERE),
     "delivery.order": Rule("精确", ("address_source",)),
     "restaurant.reserve": Rule("城市级", WHERE),
