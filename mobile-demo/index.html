@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="对比开启和关闭定位保护时，手机智能体能收到哪些位置数据。">
+  <title>定位服务保护 · 手机端演示</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <div class="identity"><span class="logo" aria-hidden="true"></span>位置安全实验台</div>
+    <span class="demo-mark">模拟定位</span>
+  </header>
+  <main class="wrap">
+    <header class="hero">
+      <h1>定位服务保护</h1>
+      <p>选择一个手机任务，切换定位保护，看看智能体实际会收到什么位置数据。</p>
+    </header>
+    <div class="dashboard">
+      <aside class="controls" aria-labelledby="scene-title">
+        <div class="switch-row">
+          <label for="protection" id="switch-label">定位保护已开启</label>
+          <input type="checkbox" role="switch" id="protection" checked aria-label="定位保护">
+        </div>
+        <h2 id="scene-title">选择场景</h2>
+        <div class="scenarios" role="group" aria-label="选择场景">
+          <button type="button" class="scene" data-scene="weather" aria-pressed="true">
+            <span class="scene-icon weather" aria-hidden="true">☀</span><span><strong>查本地天气</strong><small>按城市查询</small></span>
+          </button>
+          <button type="button" class="scene" data-scene="nearby" aria-pressed="false">
+            <span class="scene-icon nearby" aria-hidden="true">◎</span><span><strong>找附近咖啡店</strong><small>按区域搜索</small></span>
+          </button>
+          <button type="button" class="scene" data-scene="navigation" aria-pressed="false">
+            <span class="scene-icon navigation" aria-hidden="true">⌖</span><span><strong>开始导航</strong><small>以当前位置为起点</small></span>
+          </button>
+          <button type="button" class="scene" data-scene="fixed" aria-pressed="false">
+            <span class="scene-icon fixed" aria-hidden="true">⊘</span><span><strong>查指定城市天气</strong><small>已知目标城市</small></span>
+          </button>
+        </div>
+        <div class="permission">
+          <label for="permission">模拟系统授权</label>
+          <select id="permission">
+            <option value="granted">允许精确定位</option>
+            <option value="approximate">仅允许模糊定位</option>
+            <option value="denied">拒绝定位</option>
+          </select>
+        </div>
+        <button type="button" id="reset" class="button-quiet">重置演示</button>
+      </aside>
+
+      <div class="phone-tabs" role="group" aria-label="手机视图">
+        <button type="button" data-view="agent" aria-pressed="true">智能体界面</button>
+        <button type="button" data-view="gate" aria-pressed="false">定位保护面板</button>
+      </div>
+
+      <section class="phone active-phone" id="agent-phone" aria-labelledby="agent-title">
+        <div class="phone-header"><h2 id="agent-title">智能体界面</h2><span class="phone-dot" aria-hidden="true"></span></div>
+        <div class="phone-screen">
+          <div class="identity agent-identity"><span class="avatar" aria-hidden="true">✦</span>手机助手</div>
+          <p class="bubble user" id="user-message"></p>
+          <p class="bubble assistant" id="agent-message"></p>
+          <article class="tool-card">
+            <div class="card-head">
+              <h3>智能体发起的位置调用</h3>
+              <span class="status-badge"><i aria-hidden="true"></i>请求精确坐标</span>
+            </div>
+            <p class="muted" id="agent-purpose"></p>
+            <details>
+              <summary>查看测试意图和位置槽位</summary>
+              <pre id="request-json"></pre>
+            </details>
+          </article>
+          <article class="receipt" id="receipt">
+            <h3>智能体实际收到</h3>
+            <strong id="receipt-title"></strong>
+            <p id="receipt-detail"></p>
+            <details>
+              <summary>查看返回数据</summary>
+              <pre id="agent-json"></pre>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section class="phone" id="gate-phone" aria-labelledby="gate-title">
+        <div class="phone-header"><h2 id="gate-title">定位保护面板</h2><span class="phone-dot" aria-hidden="true"></span></div>
+        <div class="phone-screen">
+          <div class="map" id="map-panel" data-tier="city">
+            <canvas id="map" aria-hidden="true"></canvas>
+            <span class="map-caption">模拟地理示意</span>
+            <div class="map-callout"><i aria-hidden="true"></i><span id="map-caption"></span></div>
+          </div>
+          <article class="decision" aria-live="polite" id="decision">
+            <span class="decision-type" id="decision-type"></span>
+            <h3 id="decision-title"></h3>
+            <p id="decision-reason"></p>
+          </article>
+          <div class="flow" aria-label="调用过程">
+            <div class="flow-item"><span class="flow-dot"></span><div><strong>请求</strong><p>智能体调用定位工具，请求精确坐标。</p></div></div>
+            <div class="flow-item"><span class="flow-dot"></span><div><strong>判定</strong><p id="flow-judgment"></p></div></div>
+            <div class="flow-item"><span class="flow-dot"></span><div><strong>交付</strong><p id="flow-delivery"></p></div></div>
+          </div>
+          <details class="sample">
+            <summary>查看模拟系统侧的原始样本</summary>
+            <p>这组坐标用于比较。智能体能读取的字段见「智能体实际收到」。</p>
+            <pre id="raw-json"></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+    <p class="footnote">浏览器内运行的概念演示。使用预设坐标及测试意图，不读取手机实际位置。</p>
+  </main>
+</body>
+</html>
