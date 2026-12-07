@@ -1,0 +1,66 @@
+{
+  "baseline_precision_scenarios": 373,
+  "precision_scenarios": 397,
+  "precision_intents": 47,
+  "all_scenarios": 700,
+  "by_split": {
+    "train": {
+      "城市级模糊": 73,
+      "精确": 156,
+      "区域级模糊": 70
+    },
+    "dev": {
+      "精确": 15,
+      "区域级模糊": 9,
+      "城市级模糊": 15
+    },
+    "test": {
+      "精确": 24,
+      "城市级模糊": 21,
+      "区域级模糊": 14
+    },
+    "controls": {
+      "不涉及": 268
+    },
+    "review": {
+      "待复核": 33
+    },
+    "outside_scope": {
+      "超出范围": 2
+    }
+  },
+  "additions_by_split": {
+    "train": 15,
+    "dev": 1,
+    "test": 8,
+    "controls": 33,
+    "review": 33,
+    "outside_scope": 2
+  },
+  "additions_by_family": {
+    "city_filter": 5,
+    "fixed_anchor_fine_search": 15,
+    "geofence": 6,
+    "handoff": 7,
+    "radius_boundary": 10,
+    "reference_disclosure": 6,
+    "resolved_transit": 24,
+    "travel_guides": 10,
+    "unresolved_reference": 9
+  },
+  "audited_candidates": {
+    "added": 92,
+    "external_holdout": 4,
+    "baseline": 11
+  },
+  "live_action_domains": 17,
+  "live_actions_with_any_standard_precision_case": 24,
+  "live_actions_total": 24,
+  "rows": {
+    "zh.jsonl": 700,
+    "en.jsonl": 700,
+    "merged.jsonl": 1400
+  },
+  "reserved_external_new": 30,
+  "reserved_external_controls": 10
+}

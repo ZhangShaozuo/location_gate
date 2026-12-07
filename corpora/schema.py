@@ -61,6 +61,7 @@ INTENTS = {
     "package.status": "查询快递状态",
     "local_service.search": "查找本地服务",
     "travel.index": "查询旅游指数",
+    "travel.guides_search": "查找本地旅游攻略",
     "jobs.search": "查找招聘信息",
     "traffic.query": "查询路况",
     "alarm.set": "设置闹钟",

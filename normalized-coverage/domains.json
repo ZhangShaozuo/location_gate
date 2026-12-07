@@ -54,7 +54,8 @@
     "local_service.search"
   ],
   "旅游": [
-    "travel.index"
+    "travel.index",
+    "travel.guides_search"
   ],
   "招聘": [
     "jobs.search"

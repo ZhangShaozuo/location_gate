@@ -1,0 +1,25 @@
+domain	action	intent_ids	train	dev	test	controls	review	outside_scope
+导航	路线规划	route.query, route.estimate	8	5	5	17	1	0
+导航	持续实时引导	navigation.start	7	3	2	11	1	0
+天气	查天气和天气预警	weather.query, weather.alert	4	0	2	6	2	0
+通用	查询本机当前位置	location.self	3	0	2	0	0	1
+地图	查找地点	place.search	15	4	0	9	2	1
+用车	呼叫车辆	ride.order	2	0	1	4	1	0
+交通票务	查询和预订机票及查机场流量	transit.flight_ticket, transit.flight_traffic	8	2	3	13	1	0
+交通票务	查询和预订火车票	transit.rail_ticket	7	2	1	9	1	0
+公交地铁	查公交和地铁	transit.bus_query, transit.query	52	2	7	21	4	0
+公交地铁	查看乘车码	transit.ride_code	2	0	0	2	1	0
+安全	查找设备	device.find, device.find_menu	1	0	1	3	1	0
+运动	开始运动	fitness.start	3	0	0	1	0	0
+运动	查询运动数据和查看运动类型	fitness.history, fitness.activity_types	1	0	0	4	1	0
+快递	寄快递	package.ship	1	0	0	3	1	0
+快递	收快递及查询签收状态	package.receive, package.status	1	0	0	4	1	0
+本地生活	查家电维修、保洁和收纳	local_service.search	15	0	4	8	0	0
+旅游	查询旅游指数	travel.index	1	0	2	3	1	0
+招聘	查找招聘信息	jobs.search	12	3	2	7	0	0
+外卖	下单外卖	delivery.order	2	0	0	3	1	0
+餐饮	预订餐厅	restaurant.reserve	1	0	1	3	1	0
+日历与提醒	修改、取消和删除日程	calendar.update, calendar.remove	3	2	1	9	1	0
+日历与提醒	创建提醒	reminder.create	4	1	1	6	0	0
+备忘	创建备忘	note.create	1	1	0	4	0	0
+通用	记录信息	information.capture	1	0	1	4	0	0
